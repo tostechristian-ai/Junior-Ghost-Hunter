@@ -10,8 +10,8 @@ android {
         applicationId "com.tostechristian.juniorghosthunter"
         minSdk 23
         targetSdk 35
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.0.1"
     }
 }
 
@@ -21,6 +21,19 @@ tasks.register("syncGameAsset", Copy) {
     rename { "index.html" }
 }
 
+tasks.register("syncAppIcon", Copy) {
+    from(rootProject.file("../ghost hunter junior.png"))
+    into(layout.projectDirectory.dir("src/main/res/drawable-nodpi"))
+    rename { "app_icon.png" }
+}
+
+tasks.register("copyNamedDebugApk", Copy) {
+    dependsOn("assembleDebug")
+    from(layout.buildDirectory.file("outputs/apk/debug/app-debug.apk"))
+    into(layout.buildDirectory.dir("outputs/apk/debug"))
+    rename { "Junior Ghost Hunter.apk" }
+}
+
 tasks.named("preBuild").configure {
-    dependsOn("syncGameAsset")
+    dependsOn("syncGameAsset", "syncAppIcon")
 }
