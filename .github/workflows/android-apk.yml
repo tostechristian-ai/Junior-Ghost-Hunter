@@ -45,7 +45,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Junior Ghost Hunter APK
-          path: android/app/build/outputs/apk/debug/Junior Ghost Hunter.apk
+          path: android/app/build/outputs/named-apk/Junior Ghost Hunter.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -54,4 +54,4 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           name: Junior Ghost Hunter ${{ github.ref_name }}
-          files: android/app/build/outputs/apk/debug/Junior Ghost Hunter.apk
+          files: android/app/build/outputs/named-apk/Junior Ghost Hunter.apk

@@ -30,7 +30,7 @@ tasks.register("syncAppIcon", Copy) {
 tasks.register("copyNamedDebugApk", Copy) {
     dependsOn("assembleDebug")
     from(layout.buildDirectory.file("outputs/apk/debug/app-debug.apk"))
-    into(layout.buildDirectory.dir("outputs/apk/debug"))
+    into(layout.buildDirectory.dir("outputs/named-apk"))
     rename { "Junior Ghost Hunter.apk" }
 }
 
