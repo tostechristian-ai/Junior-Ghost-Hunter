@@ -23,3 +23,16 @@ The title menu includes **How to Play** with the full field guide. Game progress
 ## Run locally
 
 Open `index.html` in a modern browser. The game is a single self-contained HTML file; there are no dependencies or build tools.
+
+## Android APK
+
+The Android app wraps the game in a fullscreen WebView and bundles the current `index.html` as an offline asset. A JDK 17, Android SDK (API 35), and Gradle 8.9 are required to build locally:
+
+```powershell
+cd android
+gradle assembleDebug
+```
+
+The installable debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. The Android Gradle build copies the repository's `index.html` into the app assets before packaging, so the website remains the source of truth.
+
+GitHub Actions builds this APK for pushes, pull requests, and manual runs. Download it from the run's **Artifacts** section. Pushing a version tag such as `v1.0.0` also publishes the APK as a GitHub Release asset. Debug APKs are suitable for testing; publishing a store-ready signed APK requires configuring a release signing key.
